@@ -20,4 +20,8 @@ go install github.com/marklap/qr@latest
 
 ## Build
 
-`make test` runs the tests. `make build` cross-compiles linux, darwin, and windows (amd64 and arm64) into `dist/`.
+`make test` runs the tests. `make build` cross-compiles linux, darwin, and windows (amd64 and arm64) into `dist/`, named `qr-<version>-<os>-<arch>`. `VERSION` defaults to the short commit SHA; override with `make build VERSION=x`.
+
+## Release
+
+Every push to `main` runs tests, builds all binaries, and publishes a GitHub release tagged with the short SHA. The workflow fails if that version already exists. Run it manually from the Actions tab (`workflow_dispatch`) with an optional `version` input to override the SHA.
